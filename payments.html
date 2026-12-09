@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments · ZOOBI</title>
+<meta name="description" content="Accept payments in Nepal with orders, hosted checkout, payment links and server-side verification. Adapter-based provider architecture.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Product · Payments</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Accept money without trusting a screenshot.</h1>
+    <p class="lead" style="margin-top:20px">An order, a provider, a verification call and a ledger entry. In that order, every time.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">The lifecycle</h2>
+      <div class="stack" style="margin-top:26px">
+        <div class="card-flat"><div class="row" style="justify-content:space-between"><h4>1 · Order</h4><span class="badge">created</span></div><p class="tiny" style="margin:8px 0 0">Amount in paisa, a receipt reference unique per merchant, optional customer. The order is the source of truth for what is owed.</p></div>
+        <div class="card-flat"><div class="row" style="justify-content:space-between"><h4>2 · Payment</h4><span class="badge badge-warn">pending</span></div><p class="tiny" style="margin:8px 0 0">A provider is chosen and the customer is sent to it. The attempt is logged with latency and the provider reference.</p></div>
+        <div class="card-flat"><div class="row" style="justify-content:space-between"><h4>3 · Verification</h4><span class="badge badge-info">server-side</span></div><p class="tiny" style="margin:8px 0 0">ZOOBI asks the provider what actually happened. A browser redirect is never treated as proof of payment.</p></div>
+        <div class="card-flat"><div class="row" style="justify-content:space-between"><h4>4 · Capture</h4><span class="badge badge-success">captured</span></div><p class="tiny" style="margin:8px 0 0">One transaction: payment status, fee, net, ledger lines and webhook. If any part fails, none of it happens.</p></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3 style="font-size:1.05rem;margin-bottom:14px">What a capture posts</h3>
+        <div class="table-wrap" style="border:0">
+          <table>
+            <thead><tr><th>Account</th><th>Dr</th><th>Cr</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">provider_receivable</td><td class="num">G</td><td class="num">—</td></tr>
+              <tr><td class="mono">merchant_pending</td><td class="num">—</td><td class="num">G</td></tr>
+              <tr><td class="mono">merchant_pending</td><td class="num">F</td><td class="num">—</td></tr>
+              <tr><td class="mono">platform_fee_revenue</td><td class="num">—</td><td class="num">F</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tiny dim" style="margin-top:14px">G is the gross captured, F the platform fee. Debits equal credits, enforced in code and checked by the integrity test.</p>
+      </div>
+      <div class="notice info" style="margin-top:16px">
+        <div>ZOOBI never holds your money. Funds settle from the provider to your own bank account, and the dashboard shows what is in transit rather than a spendable balance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap">
+    <p class="eyebrow">Methods</p>
+    <h2 style="margin-bottom:12px">Every rail, with its real status</h2>
+    <p class="lead" style="margin-bottom:32px">Separate adapters, because providers do not behave the same. A provider that cannot refund says so in its capabilities.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Rail</th><th>Status</th><th>What it needs to go live</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ZOOBI Sandbox</strong></td><td><span class="badge badge-lime">Ready</span></td><td>Nothing. Test money only.</td></tr>
+          <tr><td><strong>Khalti</strong></td><td><span class="badge badge-lime">Integrated</span></td><td>Your Khalti merchant secret key (sandbox or live).</td></tr>
+          <tr><td><strong>eSewa</strong></td><td><span class="badge badge-lime">Integrated</span></td><td>Your eSewa product code and secret key.</td></tr>
+          <tr><td><strong>Fonepay</strong></td><td><span class="badge badge-warn">Not integrated</span></td><td>Signed merchant agreement and per-merchant DV secret.</td></tr>
+          <tr><td><strong>ConnectIPS</strong></td><td><span class="badge badge-warn">Not integrated</span></td><td>NCHL institutional onboarding through a bank.</td></tr>
+          <tr><td><strong>Cards</strong></td><td><span class="badge badge-warn">Not integrated</span></td><td>A bank acquiring agreement and PCI-DSS scope.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

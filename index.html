@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZOOBI — Payment infrastructure, built in Nepal</title>
+<meta name="description" content="ZOOBI is payment infrastructure for Nepali businesses. Accept money, settle to your bank, pay out, and integrate through one API. Sandbox available today.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ZOOBI — Money moves. Brain stays smooth.">
+<meta property="og:description" content="One platform to accept, manage and move money. Built for businesses building what comes next.">
+<meta property="og:image" content="assets/brand/zoobi-social.svg">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+
+<div id="nav"></div>
+
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <p class="eyebrow">Payment infrastructure · Kathmandu</p>
+    <h1>Money moves.<br>Brain stays smooth.</h1>
+    <p class="lead hero-sub">One platform to accept, manage and move money. Built for the businesses building what comes next in Nepal.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="app/login.html?mode=signup">Create account</a>
+      <a class="btn btn-ghost btn-lg" href="developers.html">Explore developers</a>
+    </div>
+    <p class="hero-note">Sandbox is live and free. Real money movement needs a verified account and a licensed provider.</p>
+
+    <div class="ticker">
+      <div class="ticker-item"><strong>Paisa</strong><span>Integer money, no rounding bugs</span></div>
+      <div class="ticker-item"><strong>Double-entry</strong><span>Every balance change is auditable</span></div>
+      <div class="ticker-item"><strong>HMAC-SHA256</strong><span>Signed, replay-safe webhooks</span></div>
+      <div class="ticker-item"><strong>Idempotent</strong><span>Retry anything, charge nothing twice</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Accept payments</span><span>·</span><span>Send payouts</span><span>·</span><span>Payment links</span><span>·</span>
+    <span>Hosted checkout</span><span>·</span><span>Refunds</span><span>·</span><span>Settlements</span><span>·</span>
+    <span>Reconciliation</span><span>·</span><span>Webhooks</span><span>·</span>
+    <span>Accept payments</span><span>·</span><span>Send payouts</span><span>·</span><span>Payment links</span><span>·</span>
+    <span>Hosted checkout</span><span>·</span><span>Refunds</span><span>·</span><span>Settlements</span><span>·</span>
+    <span>Reconciliation</span><span>·</span><span>Webhooks</span><span>·</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">The problem</p>
+        <h2>Selling online in Nepal still means screenshot banking.</h2>
+        <p class="lead" style="margin-top:18px">A customer sends a payment screenshot. Someone squints at it, matches it to an order by hand, and hopes nobody edited the image. There is no ledger, no reconciliation, and no way to answer "did we actually get paid?" without scrolling a wallet app.</p>
+        <p class="lead">ZOOBI replaces that with an API, a real ledger and a dashboard that shows what actually happened.</p>
+      </div>
+      <div class="reveal">
+        <div class="card">
+          <div class="between" style="margin-bottom:18px">
+            <h3 style="font-size:1rem">Manual today</h3>
+            <span class="badge badge-danger">Risky</span>
+          </div>
+          <div class="stack" style="font-size:.9rem">
+            <div class="row" style="color:var(--gray)"><span class="dot" style="color:var(--danger)"></span> Screenshot in Messenger</div>
+            <div class="row" style="color:var(--gray)"><span class="dot" style="color:var(--danger)"></span> Human matches it to an order</div>
+            <div class="row" style="color:var(--gray)"><span class="dot" style="color:var(--danger)"></span> No receipt, no refund trail</div>
+            <div class="row" style="color:var(--gray)"><span class="dot" style="color:var(--danger)"></span> Settlement date: unknown</div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+          <div class="between" style="margin-bottom:14px">
+            <h3 style="font-size:1rem">With ZOOBI</h3>
+            <span class="badge badge-lime">Automated</span>
+          </div>
+          <div class="stack" style="font-size:.9rem">
+            <div class="row" style="color:#DCDCE3"><span class="dot" style="color:var(--lime)"></span> Order created, payment verified server-side</div>
+            <div class="row" style="color:#DCDCE3"><span class="dot" style="color:var(--lime)"></span> Ledger entry, fee and net posted together</div>
+            <div class="row" style="color:#DCDCE3"><span class="dot" style="color:var(--lime)"></span> Receipt, refund trail, settlement date</div>
+            <div class="row" style="color:#DCDCE3"><span class="dot" style="color:var(--lime)"></span> Webhook fires before your customer blinks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:44px">
+      <p class="eyebrow">What you get</p>
+      <h2>One platform. Every money movement.</h2>
+      <p class="lead" style="margin-top:16px">Collection, settlement, payouts and the developer surface around them, sharing one ledger.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h20v10H2z"/><path d="M2 11h20"/></svg></div>
+        <h3>Accept payments</h3>
+        <p>Orders, hosted checkout, payment links and server-side verification. Every capture writes a balanced ledger transaction.</p>
+        <a class="tiny lime" href="payments.html">How collection works →</a>
+      </div>
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+        <h3>Move money out</h3>
+        <p>Beneficiaries, single and bulk payouts, an approval threshold and a full status trail. Sandbox today, partner-backed live payouts when a payout agreement exists.</p>
+        <a class="tiny lime" href="payouts.html">Payout infrastructure →</a>
+      </div>
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+        <h3>Build on the API</h3>
+        <p>Versioned REST endpoints, sandbox and live keys, idempotency on every write, signed webhooks and a delivery log you can debug.</p>
+        <a class="tiny lime" href="developers.html">Developer platform →</a>
+      </div>
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>See it clearly</h3>
+        <p>Collected, fees, refunds, pending settlement, method mix and daily volume, computed from the database rather than a spreadsheet.</p>
+        <a class="tiny lime" href="products.html">Inside the dashboard →</a>
+      </div>
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3v18M15 3v18"/><path d="M3 9h18M3 15h18"/></svg></div>
+        <h3>Reconcile without tears</h3>
+        <p>Settlements net of refunds, per provider, with the ledger proving where every paisa went.</p>
+        <a class="tiny lime" href="docs.html#settlements">Settlement model →</a>
+      </div>
+      <div class="card card-hover reveal">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 4 6v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Trust by design</h3>
+        <p>Row-level security, scrypt passwords, optional TOTP, encrypted provider credentials and an audit log on every sensitive action.</p>
+        <a class="tiny lime" href="security.html">Security model →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">One dashboard</p>
+      <h2>Everything that moved, and why.</h2>
+      <p class="lead" style="margin-top:18px">The overview is not a decoration. Every number comes from a record: payments captured in the range, fees taken, refunds processed, money still in transit to your bank.</p>
+      <ul style="list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;font-size:.92rem;color:#CFCFD6">
+        <li class="row"><span class="lime">✓</span> Filter by date, status, provider or customer</li>
+        <li class="row"><span class="lime">✓</span> Open any payment to see attempts, refunds and ledger lines</li>
+        <li class="row"><span class="lime">✓</span> Export the filtered set as CSV</li>
+        <li class="row"><span class="lime">✓</span> Works on a phone, where you will actually check it</li>
+      </ul>
+      <a class="btn btn-ghost" style="margin-top:26px" href="app/dashboard.html">Open the dashboard</a>
+    </div>
+    <div class="reveal">
+      <div class="card" style="padding:22px">
+        <div class="between" style="margin-bottom:16px">
+          <div><div class="tiny dim">Collected · last 30 days</div><div style="font-size:1.7rem;font-weight:800;letter-spacing:-.04em">Rs 6,23,000.00</div></div>
+          <span class="badge badge-lime">Sandbox</span>
+        </div>
+        <div class="bars" style="height:120px">
+          <div class="bar-col"><div class="bar" style="height:38%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:62%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:45%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:78%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:54%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:91%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:70%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:48%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:83%"></div></div>
+          <div class="bar-col"><div class="bar" style="height:59%"></div></div>
+        </div>
+        <div class="grid g2" style="margin-top:20px;gap:10px">
+          <div class="card-flat"><div class="tiny dim">Pending settlement</div><div style="font-weight:700;margin-top:4px">Rs 6,10,540</div></div>
+          <div class="card-flat"><div class="tiny dim">Refunds</div><div style="font-weight:700;margin-top:4px">Rs 38,115</div></div>
+        </div>
+      </div>
+      <p class="tiny dim" style="margin-top:10px">Illustrative layout. Your dashboard shows your own records.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="center reveal" style="margin-bottom:40px">
+      <p class="eyebrow">Coverage, stated honestly</p>
+      <h2>What is connected today</h2>
+      <p class="lead" style="margin-top:14px">We will not pretend a provider works before it does. This is the current state of every rail.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="between"><h4>Khalti</h4><span class="badge badge-lime">Integrated</span></div>
+        <p class="tiny" style="margin-top:10px">KPG-2 ePayment: initiate, redirect, server-side lookup, wallet and bank methods. Live keys require your own Khalti merchant account.</p>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h4>eSewa</h4><span class="badge badge-lime">Integrated</span></div>
+        <p class="tiny" style="margin-top:10px">ePay v2: HMAC-signed form, status verification. Live keys require your eSewa merchant product code and secret.</p>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h4>ZOOBI Sandbox</h4><span class="badge badge-lime">Ready</span></div>
+        <p class="tiny" style="margin-top:10px">A full payment lifecycle with deterministic declines, so you can build and test today without a provider contract.</p>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h4>Fonepay</h4><span class="badge badge-warn">Not integrated</span></div>
+        <p class="tiny" style="margin-top:10px">Needs a signed merchant agreement and per-merchant DV secret. Adapter is specified, not enabled. No fake requests are sent.</p>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h4>ConnectIPS</h4><span class="badge badge-warn">Not integrated</span></div>
+        <p class="tiny" style="margin-top:10px">Merchant access is issued by NCHL to onboarded institutions and banks. We are not one yet.</p>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h4>Card acquiring</h4><span class="badge badge-warn">Not integrated</span></div>
+        <p class="tiny" style="margin-top:10px">Card data requires a PCI-DSS compliant acquiring relationship with a bank. We do not touch card numbers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">Developers</p>
+      <h2>An API you can read in an afternoon.</h2>
+      <p class="lead" style="margin-top:18px">Four calls to your first payment. Amounts are integers in paisa, so nothing ever drifts by a rounding error. Send an idempotency key and retry freely.</p>
+      <a class="btn btn-primary" style="margin-top:24px" href="docs.html">Read the API reference</a>
+    </div>
+    <div class="code reveal">
+      <div class="code-head"><span>create a payment</span><span style="margin-left:auto" class="badge">cURL</span></div>
+<pre><span class="c"># 1. order</span>
+curl -X POST https://api.zoobi.np/api/v1/orders \
+  -H <span class="s">"Authorization: Bearer sk_test_..."</span> \
+  -d <span class="s">'{"amount": 150000, "description": "Order #1042"}'</span>
+
+<span class="c"># 2. payment (idempotent)</span>
+curl -X POST https://api.zoobi.np/api/v1/payments \
+  -H <span class="s">"Authorization: Bearer sk_test_..."</span> \
+  -H <span class="s">"Idempotency-Key: order-1042-attempt-1"</span> \
+  -d <span class="s">'{"order_id": "ord_...", "provider": "khalti"}'</span>
+
+<span class="c"># 3. redirect the customer to redirect_url</span>
+<span class="c"># 4. ZOOBI verifies server-side and sends payment.captured</span></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <p class="eyebrow">Pricing</p>
+        <h2>Free to build. Pay when you sell.</h2>
+        <p class="lead" style="margin-top:16px">The sandbox and the whole dashboard are free. On live, ZOOBI charges a platform fee per successful payment, and your provider charges their own fee on top. We show both, separately, because hiding one inside the other is how merchants get surprised.</p>
+        <a class="btn btn-ghost" style="margin-top:22px" href="pricing.html">See the plans</a>
+      </div>
+      <div class="card reveal">
+        <div class="between"><h3 style="font-size:1.1rem">Growth</h3><span class="badge badge-lime">Most picked</span></div>
+        <div style="font-size:2.4rem;font-weight:800;letter-spacing:-.04em;margin-top:14px">2%</div>
+        <p class="tiny" style="margin-top:-4px">per successful payment. No monthly fee.</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <div class="stack tiny" style="color:#C9C9CF">
+          <div>Unlimited payment links and checkout</div>
+          <div>Webhooks, API logs and test keys</div>
+          <div>Team roles and CSV exports</div>
+          <div>Settlement tracking per provider</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:840px">
+    <div class="center reveal" style="margin-bottom:34px">
+      <p class="eyebrow">Questions</p>
+      <h2>Straight answers</h2>
+    </div>
+    <div class="stack reveal" style="display:grid;gap:0">
+      <details style="border-bottom:1px solid var(--line);padding:18px 0">
+        <summary style="cursor:pointer;font-weight:600">Can I take real payments today?</summary>
+        <p style="margin-top:12px">Not yet. Real money needs three things that are not software: a verified merchant account with ZOOBI, your own credentials from a licensed provider, and confirmation from counsel on ZOOBI's operating model under NRB rules. The sandbox exercises the entire flow without either.</p>
+      </details>
+      <details style="border-bottom:1px solid var(--line);padding:18px 0">
+        <summary style="cursor:pointer;font-weight:600">Does ZOOBI hold my money?</summary>
+        <p style="margin-top:12px">No. Funds settle from the provider to your own bank account. ZOOBI never takes custody of customer funds, which is why the dashboard shows money in transit and settled, not a wallet balance you can spend.</p>
+      </details>
+      <details style="border-bottom:1px solid var(--line);padding:18px 0">
+        <summary style="cursor:pointer;font-weight:600">What happens if a webhook arrives twice?</summary>
+        <p style="margin-top:12px">Nothing double-charges. Capture is idempotent at the database level: a repeated verification or callback finds the payment already captured and posts no second ledger entry. We test that explicitly.</p>
+      </details>
+      <details style="border-bottom:1px solid var(--line);padding:18px 0">
+        <summary style="cursor:pointer;font-weight:600">Are the payouts real transfers?</summary>
+        <p style="margin-top:12px">Sandbox payouts move test funds in a sandbox wallet so the approval workflow is real and testable. Live payouts are refused by the API until a payout partner agreement exists, rather than silently pretending.</p>
+      </details>
+      <details style="padding:18px 0">
+        <summary style="cursor:pointer;font-weight:600">Where is the data stored?</summary>
+        <p style="margin-top:12px">In PostgreSQL, with row-level security so one merchant's rows are invisible to another even if a query is wrong. Provider credentials are encrypted at rest with AES-256-GCM and never returned by the API.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="card card-lime reveal" style="padding:clamp(30px,5vw,60px);text-align:center">
+      <h2 style="max-width:20ch;margin-inline:auto;color:var(--black)">Start in sandbox. Ship when it is real.</h2>
+      <p class="lead" style="margin:16px auto 0;color:rgba(16,16,16,.72)">Create a workspace, take a test payment, watch the ledger balance. Takes about two minutes.</p>
+      <div class="row" style="justify-content:center;margin-top:28px">
+        <a class="btn btn-dark btn-lg" href="app/login.html?mode=signup">Create account</a>
+        <a class="btn btn-ghost btn-lg" href="docs.html" style="border-color:rgba(16,16,16,.25);color:var(--black)">Read docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

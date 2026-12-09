@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers · ZOOBI</title>
+<meta name="description" content="ZOOBI developer platform: REST API, sandbox keys, idempotency, signed webhooks, request logs and error handling.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Developers</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Sandbox first. Then real.</h1>
+    <p class="lead" style="margin-top:20px">A test key works the moment you sign up. No provider contract, no waiting, no fake success responses.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap grid g3">
+    <div class="card"><h4>Versioned REST</h4><p class="tiny" style="margin-top:8px">Everything under <span class="mono">/api/v1</span>. Amounts are integers in paisa. Errors are structured with a code you can branch on.</p></div>
+    <div class="card"><h4>Idempotency</h4><p class="tiny" style="margin-top:8px">Send <span class="mono">Idempotency-Key</span> on writes. A retry returns the original result instead of charging again.</p></div>
+    <div class="card"><h4>Signed webhooks</h4><p class="tiny" style="margin-top:8px"><span class="mono">ZOOBI-Signature: t=…,v1=…</span>. Verify HMAC-SHA256 over <span class="mono">t.body</span>, reject anything older than five minutes.</p></div>
+    <div class="card"><h4>Key separation</h4><p class="tiny" style="margin-top:8px">Test keys cannot touch live money. Live keys are refused entirely until the platform is enabled.</p></div>
+    <div class="card"><h4>Request logs</h4><p class="tiny" style="margin-top:8px">Status, latency and timestamps per call, plus every webhook attempt with its response code.</p></div>
+    <div class="card"><h4>Rate limits</h4><p class="tiny" style="margin-top:8px">Headers on every response: limit, remaining, reset. 429 tells you exactly when to retry.</p></div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Verify a webhook</p>
+      <h2>Do not trust the body. Trust the signature.</h2>
+      <p class="lead" style="margin-top:16px">Recompute the HMAC with your endpoint secret and compare in constant time. Then check the timestamp so a captured request cannot be replayed tomorrow.</p>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>node</span></div>
+<pre><span class="k">import</span> crypto <span class="k">from</span> <span class="s">'node:crypto'</span>;
+
+<span class="k">function</span> verify(secret, header, rawBody) {
+  <span class="k">const</span> { t, v1 } = Object.fromEntries(
+    header.split(<span class="s">','</span>).map(p => p.split(<span class="s">'='</span>))
+  );
+  <span class="k">if</span> (Math.abs(Date.now() / 1000 - t) &gt; 300) <span class="k">return false</span>;
+  <span class="k">const</span> expected = crypto
+    .createHmac(<span class="s">'sha256'</span>, secret)
+    .update(<span class="s">`${t}.${rawBody}`</span>)
+    .digest(<span class="s">'hex'</span>);
+  <span class="k">return</span> crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(v1));
+}</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="between" style="margin-bottom:26px"><div><p class="eyebrow">SDKs</p><h2 style="font-size:1.9rem">What actually exists</h2></div></div>
+    <div class="notice info"><div><strong>Honest answer:</strong> there is no published SDK package yet. The REST API is stable and documented, and a cURL reference is included in the docs. We will not list a JavaScript, PHP or Python package until one is written, tested and installable.</div></div>
+    <div class="grid g3" style="margin-top:24px">
+      <div class="card-flat"><div class="between"><h4>REST / cURL</h4><span class="badge badge-lime">Available</span></div><p class="tiny" style="margin-top:6px">Works from any language with an HTTP client.</p></div>
+      <div class="card-flat"><div class="between"><h4>JavaScript SDK</h4><span class="badge badge-warn">Not published</span></div><p class="tiny" style="margin-top:6px">Planned. Use fetch against the REST API today.</p></div>
+      <div class="card-flat"><div class="between"><h4>PHP / Python SDK</h4><span class="badge badge-warn">Not published</span></div><p class="tiny" style="margin-top:6px">Planned. The API is language-agnostic.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

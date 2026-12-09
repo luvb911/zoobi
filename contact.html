@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · ZOOBI</title>
+<meta name="description" content="Contact ZOOBI about payments, partnerships or security.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Say hello.</h1>
+    <p class="lead" style="margin-top:20px">Whether you want to integrate, partner, or tell us what is broken.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <div class="card">
+        <h4 style="margin-bottom:14px">Send a message</h4>
+        <form id="contactForm">
+          <div class="field"><label for="email">Your email</label><input id="email" type="email" required placeholder="you@business.com"></div>
+          <div class="field"><label for="subject">Subject</label><input id="subject" required placeholder="Integration question"></div>
+          <div class="field"><label for="message">Message</label><textarea id="message" rows="5" required placeholder="What are you trying to do?"></textarea></div>
+          <button class="btn btn-primary btn-block" type="submit">Send message</button>
+          <p class="tiny dim" id="contactStatus" style="margin-top:12px"></p>
+        </form>
+      </div>
+    </div>
+    <div>
+      <div class="stack" style="display:grid;gap:14px">
+        <div class="card-flat"><h4>Sales &amp; partnerships</h4><p class="tiny" style="margin-top:6px">hello@zoobi.np</p></div>
+        <div class="card-flat"><h4>Developers</h4><p class="tiny" style="margin-top:6px">Read the <a class="lime" href="docs.html">API docs</a> first; most integration questions are answered there.</p></div>
+        <div class="card-flat"><h4>Security</h4><p class="tiny" style="margin-top:6px">security@zoobi.np</p></div>
+        <div class="card-flat"><h4>Office</h4><p class="tiny" style="margin-top:6px">Kathmandu, Nepal · Asia/Kathmandu (UTC+5:45)</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('contactStatus');
+  const body = {
+    email: document.getElementById('email').value,
+    subject: document.getElementById('subject').value,
+    message: document.getElementById('message').value,
+  };
+  const base = (window.ZOOBI_CONFIG && window.ZOOBI_CONFIG.apiBase) || '';
+  if (!base) { status.textContent = 'No API configured on this deployment, so the message was not sent. Email hello@zoobi.np directly.'; return; }
+  try {
+    const res = await fetch(base + '/api/public/support', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const json = await res.json();
+    status.textContent = res.ok ? 'Sent. We reply by email.' : (json?.error?.message || 'Could not send. Email hello@zoobi.np.');
+    if (res.ok) e.target.reset();
+  } catch { status.textContent = 'Could not reach the API. Email hello@zoobi.np.'; }
+});
+</script>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payouts · ZOOBI</title>
+<meta name="description" content="Payout infrastructure for Nepal: beneficiaries, approvals, bulk payouts, statuses and receipts. Sandbox working; live requires a payout partner.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Product · Payouts</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Money out, with an audit trail.</h1>
+    <p class="lead" style="margin-top:20px">Beneficiaries, approvals, statuses and failures. The workflow is real and tested; the live transfer needs a partner.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="notice" style="margin-bottom:30px">
+      <div><strong>Read this first.</strong> ZOOBI has no signed payout partner yet, so live payouts are refused by the API with an explanation instead of being simulated. Sandbox payouts move test funds from a sandbox wallet and exercise the full approval workflow.</div>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h4>Beneficiaries</h4><p class="tiny" style="margin-top:8px">Bank or wallet, with bank code and branch. Archived rather than deleted, so history stays intact.</p></div>
+      <div class="card"><h4>Approval threshold</h4><p class="tiny" style="margin-top:8px">Payouts above the platform threshold land in <span class="mono">pending_approval</span> and need a second person.</p></div>
+      <div class="card"><h4>Statuses</h4><p class="tiny" style="margin-top:8px">Created, pending approval, processing, completed, failed, reversed. Every transition is logged.</p></div>
+      <div class="card"><h4>Wallet guard</h4><p class="tiny" style="margin-top:8px">A payout larger than the available balance is rejected before anything moves.</p></div>
+      <div class="card"><h4>Idempotency</h4><p class="tiny" style="margin-top:8px">Send the same key twice, get the same payout. Processing a completed payout debits nothing.</p></div>
+      <div class="card"><h4>Receipts</h4><p class="tiny" style="margin-top:8px">Reference, provider reference, beneficiary snapshot and timestamps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">What is needed for live</p>
+      <h2>Three things that are not code</h2>
+      <ul style="list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px;color:#CFCFD6;font-size:.94rem">
+        <li class="row"><span class="badge badge-warn">1</span> A signed payout agreement with a bank, wallet or payout aggregator that accepts merchant-initiated transfers.</li>
+        <li class="row"><span class="badge badge-warn">2</span> A written position from counsel on whether that activity needs an NRB licence for ZOOBI, or is covered by the partner's.</li>
+        <li class="row"><span class="badge badge-warn">3</span> Settlement funding and reconciliation rules: whose account holds the float while a payout is in flight.</li>
+      </ul>
+    </div>
+    <div class="code">
+      <div class="code-head"><span>payout lifecycle (sandbox)</span></div>
+<pre><span class="c">POST /api/v1/payouts</span>
+{
+  <span class="k">"beneficiary_id"</span>: <span class="s">"ben_..."</span>,
+  <span class="k">"amount"</span>: <span class="n">250000</span>,        <span class="c">// paisa</span>
+  <span class="k">"narration"</span>: <span class="s">"Supplier invoice 88"</span>
+}
+<span class="c">→ 201 created / pending_approval</span>
+
+<span class="c">POST /payouts/:id/approve   → processing</span>
+<span class="c">POST /payouts/:id/process   → completed</span>
+<span class="c">ledger: Dr merchant_wallet / Cr sandbox_cash</span></pre>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

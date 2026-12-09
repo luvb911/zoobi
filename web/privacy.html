@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · ZOOBI</title>
+<meta name="description" content="ZOOBI privacy policy (draft).">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+<style>.legal { max-width: 760px; } .legal h2 { font-size:1.35rem; margin:38px 0 12px; } .legal h3 { font-size:1rem; margin:24px 0 8px; } .legal p, .legal li { font-size:.93rem; line-height:1.75; color:#B9B9C2; } .legal ul { padding-left:20px; }</style>
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <p class="eyebrow">Legal</p>
+    <h1 style="font-size:clamp(1.9rem,4vw,2.9rem);max-width:24ch">Privacy policy</h1>
+    <p class="lead" style="margin-top:14px">What we collect, why, and what we refuse to store.</p>
+    <p class="tiny dim" style="margin-top:14px">Last updated: 9 December 2026 · Draft for legal review</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap legal">
+    <div class="notice" style="margin-bottom:26px"><div><strong>This is a working draft, not legal advice.</strong> It has not been reviewed by a Nepali lawyer and is not a binding agreement. Do not rely on it until counsel has reviewed it and it is dated as final.</div></div>
+
+<h2>1. What we collect</h2>
+<ul>
+  <li><strong>Account data:</strong> name, email, phone, password hash, two-factor secret if you enable it.</li>
+  <li><strong>Business data:</strong> workspace details, KYC documents you submit, settlement account details.</li>
+  <li><strong>Transaction data:</strong> orders, payments, refunds, payouts, settlement records, and the ledger entries that describe them.</li>
+  <li><strong>Customer data you upload:</strong> the name, email and phone of people who pay you.</li>
+  <li><strong>Technical data:</strong> IP address, user agent, session records, and API request logs.</li>
+</ul>
+
+<h2>2. What we never store</h2>
+<p>Card numbers, CVV codes, wallet PINs and one-time passwords. Those belong to your provider, and we design integrations so they never reach us.</p>
+
+<h2>3. Why we process it</h2>
+<p>To run your workspace, to verify identity where the law or a provider requires it, to detect fraud, to meet record-keeping obligations, and to provide support. We do not sell personal data, and we do not use your transaction data to advertise to your customers.</p>
+
+<h2>4. Who can see it</h2>
+<p>People in your workspace, according to their role. ZOOBI staff with a need to know, under audit logging. The payment provider involved in a transaction. Anyone you explicitly invite.</p>
+
+<h2>5. Where it lives</h2>
+<p>In a PostgreSQL database with row-level security, encrypted in transit. Provider credentials and webhook secrets are encrypted at rest with AES-256-GCM. Backups are encrypted.</p>
+
+<h2>6. How long we keep it</h2>
+<p>Transaction and ledger records are kept for as long as accounting and regulatory obligations require, which is likely to be several years and must be confirmed by counsel. Sandbox data may be deleted at any time. Account data is deleted on request except where retention is legally required.</p>
+
+<h2>7. Your rights</h2>
+<p>You can request access to, correction of, or deletion of your personal data by writing to privacy@zoobi.np. Where deletion conflicts with a record-keeping obligation, we will explain what must be kept and why.</p>
+
+<h2>8. Cookies and local storage</h2>
+<p>The dashboard stores an access token and your selected workspace in your browser's local storage. We do not use advertising cookies or third-party trackers on the marketing site.</p>
+
+<h2>9. Children</h2>
+<p>The platform is for businesses. It is not intended for anyone under 18.</p>
+
+<h2>10. Contact</h2>
+<p>privacy@zoobi.np for data questions, security@zoobi.np for vulnerabilities.</p>
+
+  </div>
+</section>
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

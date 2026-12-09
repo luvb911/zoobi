@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · ZOOBI</title>
+<meta name="description" content="ZOOBI pricing: free sandbox, transparent platform fees, and provider fees shown separately.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Two fees. Both visible.</h1>
+    <p class="lead" style="margin-top:20px">ZOOBI charges a platform fee. Your provider charges theirs. We never fold one into the other.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="notice" style="margin-bottom:28px">
+      <div><strong>Published rates are not final.</strong> Nepali providers set their own merchant fees individually, and several do not publish them. ZOOBI has no signed provider agreements yet, so provider fees are not listed as fixed numbers here. Your rate is set in your provider contract, and ZOOBI shows it alongside ours.</div>
+    </div>
+    <div class="grid g4">
+      <div class="card">
+        <div class="between"><h4>Sandbox</h4><span class="badge badge-lime">Free</span></div>
+        <div style="font-size:1.9rem;font-weight:800;letter-spacing:-.04em;margin-top:12px">Rs 0</div>
+        <p class="tiny">forever</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div class="stack tiny" style="color:#C9C9CF">
+          <div>Full dashboard and API</div><div>Test keys and webhooks</div><div>Deterministic declines</div><div>Unlimited test payments</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="between"><h4>Starter</h4><span class="badge">For testing the waters</span></div>
+        <div style="font-size:1.9rem;font-weight:800;letter-spacing:-.04em;margin-top:12px">2.2%</div>
+        <p class="tiny">per successful payment</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div class="stack tiny" style="color:#C9C9CF">
+          <div>Payment links and checkout</div><div>Refunds and settlements</div><div>CSV exports</div><div>Email support</div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(217,255,101,.4)">
+        <div class="between"><h4>Growth</h4><span class="badge badge-lime">Most picked</span></div>
+        <div style="font-size:1.9rem;font-weight:800;letter-spacing:-.04em;margin-top:12px">2%</div>
+        <p class="tiny">per successful payment</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div class="stack tiny" style="color:#C9C9CF">
+          <div>Everything in Starter</div><div>Team roles and audit log</div><div>Webhook retries and logs</div><div>Priority support</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="between"><h4>Business</h4><span class="badge">Volume</span></div>
+        <div style="font-size:1.9rem;font-weight:800;letter-spacing:-.04em;margin-top:12px">1.6%</div>
+        <p class="tiny">per successful payment</p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+        <div class="stack tiny" style="color:#C9C9CF">
+          <div>Everything in Growth</div><div>Payout approvals</div><div>Reconciliation exports</div><div>Named contact</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <div class="between"><div><h4>Enterprise</h4><p class="tiny" style="margin:6px 0 0">Custom pricing, dedicated onboarding, contractual SLAs. Talk to us before you sign anything with a provider.</p></div><a class="btn btn-ghost" href="contact.html">Talk to us</a></div>
+    </div>
+
+    <div style="margin-top:44px">
+      <h3 style="font-size:1.3rem;margin-bottom:16px">Unit economics, with the arithmetic shown</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Scenario</th><th class="num">Gross</th><th class="num">ZOOBI 2%</th><th class="num">Provider (illustrative 2%)</th><th class="num">You receive</th></tr></thead>
+          <tbody>
+            <tr><td>Rs 1,000 order</td><td class="num">1,000.00</td><td class="num">20.00</td><td class="num">20.00</td><td class="num">960.00</td></tr>
+            <tr><td>Rs 5,000 order</td><td class="num">5,000.00</td><td class="num">100.00</td><td class="num">100.00</td><td class="num">4,800.00</td></tr>
+            <tr><td>Rs 25,000 order</td><td class="num">25,000.00</td><td class="num">500.00</td><td class="num">500.00</td><td class="num">24,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny dim" style="margin-top:12px">Provider column is illustrative only, to show how the deduction works. Your actual provider fee is whatever is written in your provider agreement.</p>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

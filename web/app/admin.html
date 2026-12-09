@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform admin · ZOOBI</title>
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/zoobi.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="side-brand" href="../index.html">
+      <svg viewBox="0 0 64 64" width="26" height="26"><rect width="64" height="64" rx="17" fill="#D9FF65"/>
+        <g stroke="#101010" stroke-width="7.5" stroke-linecap="round" fill="none">
+          <path d="M18.5 21.5h27"/><path d="M45.5 21.5 18.5 42.5"/><path d="M18.5 42.5h27"/></g></svg>
+      <span>zoobi</span>
+    </a>
+    <div class="side-group">Platform</div>
+    <nav id="navList"></nav>
+    <div class="side-foot">
+      <div class="env-chip"><span class="dot" style="color:var(--danger)"></span> Super admin</div>
+      <a href="dashboard.html" style="margin-top:6px">Merchant dashboard</a>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <button class="btn btn-ghost btn-sm mobile-only" id="menuBtn" aria-label="Open navigation">☰</button>
+      <h1 id="pageTitle">Platform overview</h1>
+      <div class="right">
+        <span class="badge" id="demoBadge" style="display:none">Demo</span>
+        <span class="tiny dim" id="whoami"></span>
+        <button class="btn btn-ghost btn-sm" id="signOut">Sign out</button>
+      </div>
+    </div>
+    <div id="banner"></div>
+    <div class="view" id="view"><div class="empty">Checking access…</div></div>
+  </div>
+</div>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

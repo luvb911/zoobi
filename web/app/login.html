@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · ZOOBI</title>
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/zoobi.css">
+<style>
+  .auth { display: grid; grid-template-columns: 1.05fr 1fr; min-height: 100vh; }
+  .auth-side { background: #0B0B0B; border-right: 1px solid var(--line-soft); padding: clamp(28px,5vw,56px); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .auth-side::after { content:''; position:absolute; inset:auto -20% -40% -20%; height:70%; background: radial-gradient(45% 60% at 50% 50%, rgba(217,255,101,.12), transparent 70%); pointer-events:none; }
+  .auth-main { display: flex; align-items: center; justify-content: center; padding: clamp(24px,5vw,56px); }
+  .auth-form { width: min(420px, 100%); }
+  .seg { display: flex; background: #141414; border: 1px solid var(--line); border-radius: 10px; padding: 4px; margin-bottom: 24px; }
+  .seg button { flex: 1; padding: 8px; border: 0; background: none; border-radius: 7px; font-size: .86rem; font-weight: 600; color: var(--gray); cursor: pointer; }
+  .seg button.on { background: var(--surface-3); color: var(--white); }
+  @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-side { display: none; } }
+</style>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth-side">
+    <a class="brand" href="../index.html" style="font-size:1.25rem">
+      <svg viewBox="0 0 64 64" width="32" height="32"><rect width="64" height="64" rx="17" fill="#D9FF65"/>
+        <g stroke="#101010" stroke-width="7.5" stroke-linecap="round" fill="none">
+          <path d="M18.5 21.5h27"/><path d="M45.5 21.5 18.5 42.5"/><path d="M18.5 42.5h27"/></g></svg>
+      <span>zoobi</span>
+    </a>
+    <div style="margin-top:auto;position:relative;z-index:1">
+      <h2 style="font-size:clamp(1.7rem,3vw,2.4rem);max-width:14ch">Money moves.<br>Brain stays smooth.</h2>
+      <p class="lead" style="margin-top:18px;font-size:.98rem;max-width:34ch">One workspace for payments, refunds, settlements and payouts, with a ledger underneath that adds up.</p>
+      <div class="stack" style="margin-top:28px;display:grid;gap:10px;font-size:.86rem;color:#B9B9C2">
+        <div class="row"><span class="lime">✓</span> Sandbox free, no provider contract</div>
+        <div class="row"><span class="lime">✓</span> Test keys issued immediately</div>
+        <div class="row"><span class="lime">✓</span> Live money off until verified</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-form">
+      <div class="seg">
+        <button id="tabLogin" class="on">Sign in</button>
+        <button id="tabSignup">Create account</button>
+      </div>
+
+      <form id="form" novalidate>
+        <h1 id="formTitle" style="font-size:1.6rem;margin-bottom:6px">Welcome back</h1>
+        <p class="tiny dim" id="formSub" style="margin-bottom:22px">Sign in to your ZOOBI workspace.</p>
+
+        <div class="field" id="nameField" style="display:none">
+          <label for="name">Your name</label>
+          <input id="name" autocomplete="name" placeholder="Anisha Shrestha">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required placeholder="you@business.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="At least 10 characters">
+        </div>
+        <div class="field" id="mfaField" style="display:none">
+          <label for="mfa">Authenticator code</label>
+          <input id="mfa" inputmode="numeric" maxlength="6" placeholder="123456">
+        </div>
+        <p class="error-text" id="error"></p>
+        <button class="btn btn-primary btn-block" id="submit" type="submit">Sign in</button>
+      </form>
+
+      <div id="workspaceStep" style="display:none">
+        <h1 style="font-size:1.6rem;margin-bottom:6px">Name your workspace</h1>
+        <p class="tiny dim" style="margin-bottom:22px">This becomes your dashboard URL. You can rename it later.</p>
+        <div class="field">
+          <label for="bizName">Business name</label>
+          <input id="bizName" placeholder="Himalayan Threads">
+        </div>
+        <div class="field">
+          <label for="acctType">Account type</label>
+          <select id="acctType">
+            <option value="business">Registered business</option>
+            <option value="sole_proprietor">Sole proprietor</option>
+            <option value="company">Company</option>
+            <option value="individual">Individual</option>
+            <option value="developer">Developer</option>
+            <option value="agency">Agency</option>
+          </select>
+        </div>
+        <p class="error-text" id="wsError"></p>
+        <button class="btn btn-primary btn-block" id="createWs" type="button">Create workspace</button>
+      </div>
+
+      <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft)">
+        <p class="tiny dim">No API on this deployment? <a class="lime" href="dashboard.html">Open the demo workspace</a> to look around. It is sample data, clearly labelled, and read-only.</p>
+        <p class="tiny dim" style="margin-top:12px">API endpoint: <span class="mono" id="apiBase">not configured</span> · <a class="lime" href="#" id="changeApi">change</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/demo.js"></script>
+<script src="../assets/js/api.js"></script>
+<script>
+(function () {
+  const { toast } = window.ZUI;
+  let mode = new URLSearchParams(location.search).get('mode') === 'signup' ? 'signup' : 'login';
+  const $ = (id) => document.getElementById(id);
+
+  function paint() {
+    const signup = mode === 'signup';
+    $('tabLogin').classList.toggle('on', !signup);
+    $('tabSignup').classList.toggle('on', signup);
+    $('nameField').style.display = signup ? 'block' : 'none';
+    $('formTitle').textContent = signup ? 'Create your account' : 'Welcome back';
+    $('formSub').textContent = signup
+      ? 'Sandbox access is free. Live payments need verification later.'
+      : 'Sign in to your ZOOBI workspace.';
+    $('submit').textContent = signup ? 'Create account' : 'Sign in';
+    $('password').setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+    $('error').textContent = '';
+  }
+
+  $('tabLogin').onclick = () => { mode = 'login'; paint(); };
+  $('tabSignup').onclick = () => { mode = 'signup'; paint(); };
+
+  $('apiBase').textContent = API.state.apiBase || 'not configured';
+  $('changeApi').onclick = (e) => {
+    e.preventDefault();
+    const base = prompt('ZOOBI API base URL (leave empty for demo mode):', API.state.apiBase || 'http://localhost:4000');
+    if (base === null) return;
+    API.setApiBase(base.trim().replace(/\/$/, ''));
+    $('apiBase').textContent = API.state.apiBase || 'not configured';
+    toast(base ? 'API endpoint saved' : 'Switched to demo mode');
+  };
+
+  async function afterAuth() {
+    const merchant = await API.ensureMerchant();
+    if (merchant) { location.href = 'dashboard.html'; return; }
+    $('form').style.display = 'none';
+    $('workspaceStep').style.display = 'block';
+  }
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = $('submit');
+    $('error').textContent = '';
+    btn.disabled = true; btn.textContent = 'Working…';
+    try {
+      if (mode === 'signup') {
+        await API.signup($('email').value.trim(), $('password').value, $('name').value.trim());
+      } else {
+        await API.login($('email').value.trim(), $('password').value, $('mfa').value.trim() || undefined);
+      }
+      await afterAuth();
+    } catch (err) {
+      if (err.code === 'mfa_required') {
+        $('mfaField').style.display = 'block';
+        $('error').textContent = 'Enter the 6-digit code from your authenticator app.';
+      } else {
+        $('error').textContent = err.message;
+      }
+    } finally {
+      btn.disabled = false;
+      btn.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+    }
+  });
+
+  $('createWs').addEventListener('click', async () => {
+    const name = $('bizName').value.trim();
+    if (name.length < 2) { $('wsError').textContent = 'Enter a business name.'; return; }
+    $('createWs').disabled = true;
+    try {
+      const res = await API.post('/api/merchants', { name, account_type: $('acctType').value });
+      API.store.merchant = res.merchant.id;
+      location.href = 'dashboard.html';
+    } catch (err) {
+      $('wsError').textContent = err.message;
+      $('createWs').disabled = false;
+    }
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>

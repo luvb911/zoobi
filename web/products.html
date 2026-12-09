@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · ZOOBI</title>
+<meta name="description" content="The ZOOBI product surface: payments, payouts, payment links, hosted checkout, developer APIs, reporting and settlements.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Products</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">The whole money stack, in one place.</h1>
+    <p class="lead" style="margin-top:20px">ZOOBI is one platform with a shared ledger underneath. Pick the piece you need today; the rest is already connected.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap grid g3">
+    <a class="card card-hover" href="payments.html">
+      <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h20v10H2z"/><path d="M2 11h20"/></svg></div>
+      <h3>Payments</h3><p>Orders, hosted checkout and server-side verification, with fees and net posted to the ledger in the same transaction.</p>
+      <span class="tiny lime">Explore →</span>
+    </a>
+    <a class="card card-hover" href="payouts.html">
+      <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+      <h3>Payouts</h3><p>Beneficiaries, single and bulk payouts, approval thresholds and failure handling. Sandbox is fully working.</p>
+      <span class="tiny lime">Explore →</span>
+    </a>
+    <a class="card card-hover" href="payment-links.html">
+      <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></div>
+      <h3>Payment links</h3><p>A link you can drop in a DM. Fixed or open amount, expiry, one-time or multi-use, branded checkout.</p>
+      <span class="tiny lime">Explore →</span>
+    </a>
+    <a class="card card-hover" href="developers.html">
+      <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+      <h3>Developer platform</h3><p>REST API, sandbox and live keys, idempotency, signed webhooks, request logs and rate limits.</p>
+      <span class="tiny lime">Explore →</span>
+    </a>
+    <div class="card">
+      <div class="icon-tile plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3v18M15 3v18"/><path d="M3 9h18M3 15h18"/></svg></div>
+      <h3>Settlements &amp; reconciliation</h3><p>Provider settlements net of refunds, with expected dates, bank references and a ledger that proves the arithmetic.</p>
+      <span class="badge">Included</span>
+    </div>
+    <div class="card">
+      <div class="icon-tile plain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <h3>Reporting</h3><p>Volume, fees, refunds, method mix and settlement status, filterable and exportable as CSV.</p>
+      <span class="badge">Included</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:38px"><p class="eyebrow">Also in the platform</p><h2>Everything around the money</h2></div>
+    <div class="grid g4">
+      <div class="card-flat"><h4>Customers</h4><p class="tiny" style="margin-top:6px">A real customer record per payer, with lifetime value.</p></div>
+      <div class="card-flat"><h4>Refunds</h4><p class="tiny" style="margin-top:6px">Partial or full, idempotent, with a manual-completion path for providers without a refund API.</p></div>
+      <div class="card-flat"><h4>Invoices &amp; subscriptions</h4><p class="tiny" style="margin-top:6px">Data model and dashboard views are in place; automated recurring charging is not switched on.</p></div>
+      <div class="card-flat"><h4>Team &amp; roles</h4><p class="tiny" style="margin-top:6px">Owner, admin, finance, developer, support, viewer.</p></div>
+      <div class="card-flat"><h4>Audit log</h4><p class="tiny" style="margin-top:6px">Every sensitive action, who did it, from where.</p></div>
+      <div class="card-flat"><h4>KYC onboarding</h4><p class="tiny" style="margin-top:6px">Document submission and a review queue with approve, reject or request more information.</p></div>
+      <div class="card-flat"><h4>Risk events</h4><p class="tiny" style="margin-top:6px">Velocity and anomaly flags surfaced to the platform team.</p></div>
+      <div class="card-flat"><h4>Support</h4><p class="tiny" style="margin-top:6px">Tickets raised from the site, tracked in the admin console.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

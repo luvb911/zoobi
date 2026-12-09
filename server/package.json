@@ -1,0 +1,24 @@
+{
+  "name": "zoobi-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "dev": "node --watch src/index.mjs",
+    "migrate": "node src/db/migrate.mjs",
+    "seed": "node scripts/seed.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^17.5.0-beta.15",
+    "@embedded-postgres/linux-x64": "^17.5.0-beta.15"
+  }
+}

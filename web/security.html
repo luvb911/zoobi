@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · ZOOBI</title>
+<meta name="description" content="How ZOOBI protects accounts, money data and integrations: authentication, row-level security, encryption, audit logging and webhook signing.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+</head>
+<body>
+<div id="nav"></div>
+<header class="section-sm" style="padding-top:clamp(46px,7vw,84px);position:relative">
+  <div class="hero-glow" style="height:420px"></div>
+  <div class="wrap">
+    <p class="eyebrow">Security</p>
+    <h1 style="max-width:20ch;font-size:clamp(2.1rem,5vw,3.7rem)">Security is the product.</h1>
+    <p class="lead" style="margin-top:20px">Payments software is only useful if the boring guarantees hold. Here is exactly what is implemented, and what is not.</p>
+  </div>
+</header>
+<section class="section" style="padding-top:0">
+  <div class="wrap grid g2">
+    <div class="card"><h4>Authentication</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>Passwords hashed with scrypt (N=16384, r=8, p=1), per-user salt</li>
+      <li>Short-lived JWT access tokens, rotating refresh tokens stored hashed</li>
+      <li>Optional TOTP two-factor, enforced at login</li>
+      <li>Session list with individual revocation</li>
+      <li>Login and signup rate limited separately</li>
+    </ul></div>
+    <div class="card"><h4>Tenant isolation</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>PostgreSQL row-level security on every merchant-scoped table</li>
+      <li>The API connects as a non-owner role, so policies actually apply</li>
+      <li>Merchant context set per transaction, never trusted from the client</li>
+      <li>Cross-tenant access tested, including a direct SQL attempt</li>
+    </ul></div>
+    <div class="card"><h4>Secrets</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>API keys stored as SHA-256 hashes, shown once at creation</li>
+      <li>Provider credentials and webhook secrets encrypted with AES-256-GCM</li>
+      <li>No secret is ever returned by the API after creation</li>
+      <li>No card numbers, PINs or OTPs are stored, ever</li>
+    </ul></div>
+    <div class="card"><h4>Money integrity</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>Append-only double-entry ledger, enforced by database triggers</li>
+      <li>Balanced-transaction check before any insert</li>
+      <li>Balances derived, never stored, so they cannot drift</li>
+      <li>Idempotent capture: duplicate callbacks cannot double-credit</li>
+    </ul></div>
+    <div class="card"><h4>Transport &amp; webhooks</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>HMAC-SHA256 signatures with timestamp tolerance</li>
+      <li>Constant-time comparison</li>
+      <li>Exponential backoff, dead-letter after the attempt cap</li>
+      <li>HTTPS required for webhook endpoints (localhost excepted)</li>
+    </ul></div>
+    <div class="card"><h4>Auditing</h4><ul class="tiny" style="margin:10px 0 0;padding-left:18px;color:#C9C9CF;line-height:1.9">
+      <li>Every sensitive action writes an audit row with actor, IP and metadata</li>
+      <li>Admin actions logged separately from merchant actions</li>
+      <li>Role-based access with an explicit permission matrix</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="section" id="compliance" style="background:#0C0C0C;border-block:1px solid var(--line-soft)">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">Compliance</p>
+    <h2 style="font-size:1.8rem">What is not done yet</h2>
+    <p style="margin-top:14px">Honesty here matters more than marketing. ZOOBI is not a licensed payment service provider. It is not PCI-DSS certified. It has not completed an NRB licensing process, because it does not hold or move customer funds itself.</p>
+    <ul class="tiny" style="margin:18px 0 0;padding-left:18px;color:#C9C9CF;line-height:2">
+      <li><strong>NRB position:</strong> ZOOBI intends to operate as a software and orchestration layer over licensed providers. Whether that model, at scale, needs authorisation is a legal question we have not resolved. See the regulatory checklist.</li>
+      <li><strong>PCI-DSS:</strong> not applicable while no card data touches ZOOBI. Any card integration must be tokenised at the acquirer.</li>
+      <li><strong>KYC/AML:</strong> the workflow exists (submission, review queue, decisions, audit trail). The operational policy, staffing and record retention still need to be written and owned by a human compliance officer.</li>
+      <li><strong>Data protection:</strong> personal data is minimised, encrypted in transit, and access-controlled. A formal privacy impact assessment and retention schedule are outstanding.</li>
+    </ul>
+    <div class="notice" style="margin-top:24px"><div>If you find a vulnerability, email security@zoobi.np with steps to reproduce. Please do not test against other merchants' accounts.</div></div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

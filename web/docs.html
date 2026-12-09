@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference · ZOOBI</title>
+<meta name="description" content="ZOOBI REST API reference: authentication, orders, payments, refunds, payment links, payouts, webhooks, settlements and error handling.">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zoobi.css">
+<style>
+  .docs { display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: start; }
+  .toc { position: sticky; top: 92px; font-size: .86rem; }
+  .toc a { display: block; padding: 6px 0; color: var(--gray); }
+  .toc a:hover { color: var(--lime); }
+  .toc .grp { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; color: #55555E; font-weight: 700; margin: 18px 0 6px; }
+  .doc-section { padding-bottom: 44px; border-bottom: 1px solid var(--line-soft); margin-bottom: 44px; }
+  .doc-section:last-child { border-bottom: 0; }
+  .ep { display: flex; align-items: center; gap: 10px; margin: 26px 0 10px; flex-wrap: wrap; }
+  .verb { font-family: var(--mono); font-size: .72rem; font-weight: 700; padding: 3px 8px; border-radius: 5px; letter-spacing: .04em; }
+  .verb.post { background: rgba(217,255,101,.14); color: var(--lime); }
+  .verb.get { background: rgba(124,199,255,.12); color: var(--info); }
+  .verb.patch { background: rgba(255,199,89,.12); color: var(--warn); }
+  .verb.delete { background: rgba(255,107,90,.12); color: var(--danger); }
+  .path { font-family: var(--mono); font-size: .86rem; }
+  .doc-section h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .doc-section h3 { font-size: 1.05rem; margin: 26px 0 8px; }
+  .doc-section p, .doc-section li { font-size: .92rem; }
+  .params { width: 100%; font-size: .84rem; margin-top: 10px; }
+  .params td:first-child { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+  @media (max-width: 900px) { .docs { grid-template-columns: 1fr; } .toc { position: static; display: none; } }
+</style>
+</head>
+<body>
+<div id="nav"></div>
+
+<header class="section-sm" style="padding-top:clamp(40px,6vw,72px)">
+  <div class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h1 style="font-size:clamp(2rem,4.5vw,3.2rem);max-width:22ch">ZOOBI API reference</h1>
+    <p class="lead" style="margin-top:16px">Version 1. Amounts are integers in paisa. Every write accepts an idempotency key. Test keys work immediately.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap docs">
+    <nav class="toc" aria-label="Contents">
+      <div class="grp">Basics</div>
+      <a href="#auth">Authentication</a>
+      <a href="#errors">Errors</a>
+      <a href="#amounts">Amounts</a>
+      <a href="#idempotency">Idempotency</a>
+      <a href="#rate">Rate limits</a>
+      <div class="grp">Money in</div>
+      <a href="#orders">Orders</a>
+      <a href="#payments">Payments</a>
+      <a href="#refunds">Refunds</a>
+      <a href="#links">Payment links</a>
+      <div class="grp">Money out</div>
+      <a href="#payouts">Payouts</a>
+      <a href="#settlements">Settlements</a>
+      <div class="grp">Integration</div>
+      <a href="#webhooks">Webhooks</a>
+      <a href="#providers">Providers</a>
+      <a href="#sandbox">Sandbox testing</a>
+      <a href="#ledger">Ledger model</a>
+    </nav>
+
+    <div>
+      <div class="doc-section" id="auth">
+        <h2>Authentication</h2>
+        <p>Every request carries a secret key in the <span class="mono">Authorization</span> header. Test keys are prefixed <span class="mono">sk_test_</span>, live keys <span class="mono">sk_live_</span>.</p>
+        <div class="code"><pre>Authorization: Bearer sk_test_your_key</pre></div>
+        <p style="margin-top:14px">Keys are hashed at rest and shown once, at creation, in the dashboard. A test key can never move live money. A live key is refused entirely while the platform's live flag is off.</p>
+        <div class="notice info" style="margin-top:16px"><div>Never call the API from a browser with a secret key. Use it from your server only.</div></div>
+      </div>
+
+      <div class="doc-section" id="errors">
+        <h2>Errors</h2>
+        <p>Every error has the same shape, so you can branch on <span class="mono">code</span> instead of parsing prose.</p>
+        <div class="code"><pre>{
+  <span class="k">"error"</span>: {
+    <span class="k">"code"</span>: <span class="s">"conflict"</span>,
+    <span class="k">"message"</span>: <span class="s">"Refund exceeds the refundable balance of 100000 paisa"</span>,
+    <span class="k">"details"</span>: { <span class="k">"refundable_minor"</span>: <span class="n">100000</span> }
+  }
+}</pre></div>
+        <table class="params">
+          <tr><td>400 invalid_request</td><td>Malformed or missing field</td></tr>
+          <tr><td>401 unauthorized</td><td>Missing, malformed or revoked key</td></tr>
+          <tr><td>403 forbidden</td><td>Key mode or account status blocks this</td></tr>
+          <tr><td>403 live_mode_disabled</td><td>Live keys are not enabled on the platform yet</td></tr>
+          <tr><td>404 not_found</td><td>No such object for this merchant</td></tr>
+          <tr><td>409 conflict</td><td>Business rule refused it (duplicate receipt, over-refund)</td></tr>
+          <tr><td>429 rate_limited</td><td>Retry after the <span class="mono">retry-after</span> header</td></tr>
+          <tr><td>503 provider_not_integrated</td><td>That rail has no integration. Never simulated.</td></tr>
+          <tr><td>503 unavailable</td><td>Live payouts without a partner, or provider unreachable</td></tr>
+        </table>
+      </div>
+
+      <div class="doc-section" id="amounts">
+        <h2>Amounts</h2>
+        <p>All amounts are positive integers in <strong>paisa</strong>. One rupee is 100 paisa. A Rs 1,500.00 charge is <span class="mono">150000</span>.</p>
+        <div class="code"><pre>{ <span class="k">"amount"</span>: <span class="n">150000</span> }   <span class="c">// Rs 1,500.00</span></pre></div>
+        <p style="margin-top:12px">Non-integers are rejected rather than rounded. That is deliberate: silent rounding is how a reconciliation gap starts.</p>
+      </div>
+
+      <div class="doc-section" id="idempotency">
+        <h2>Idempotency</h2>
+        <p>Send <span class="mono">Idempotency-Key</span> on any POST that creates money movement. Repeat the same request with the same key and you get the original object back, not a second charge.</p>
+        <div class="code"><pre>curl -X POST /api/v1/payments \
+  -H <span class="s">"Authorization: Bearer sk_test_..."</span> \
+  -H <span class="s">"Idempotency-Key: order-1042-attempt-1"</span> \
+  -d <span class="s">'{"order_id":"ord_...","provider":"khalti"}'</span></pre></div>
+        <p style="margin-top:12px">Keys are scoped per merchant. Use something derived from your own order identity, not a random value per retry.</p>
+      </div>
+
+      <div class="doc-section" id="rate">
+        <h2>Rate limits</h2>
+        <p>Responses include <span class="mono">x-ratelimit-limit</span>, <span class="mono">x-ratelimit-remaining</span> and <span class="mono">x-ratelimit-reset</span>. The default budget is 300 requests per minute per key. A 429 includes <span class="mono">retry-after</span> in seconds.</p>
+      </div>
+
+      <div class="doc-section" id="orders">
+        <h2>Orders</h2>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/orders</span></div>
+        <p>Create what is owed. The receipt is your reference and must be unique per merchant.</p>
+        <table class="params">
+          <tr><td>amount</td><td>required · integer paisa</td></tr>
+          <tr><td>currency</td><td>optional · default NPR</td></tr>
+          <tr><td>description</td><td>optional · shown on checkout</td></tr>
+          <tr><td>receipt</td><td>optional · your reference; generated if omitted</td></tr>
+          <tr><td>customer</td><td>optional · { name, email, phone }</td></tr>
+        </table>
+        <div class="code"><pre>{
+  <span class="k">"id"</span>: <span class="s">"5c1f...9a"</span>,
+  <span class="k">"receipt"</span>: <span class="s">"rcpt_7f2k9m1x"</span>,
+  <span class="k">"amount"</span>: <span class="n">150000</span>,
+  <span class="k">"currency"</span>: <span class="s">"NPR"</span>,
+  <span class="k">"status"</span>: <span class="s">"created"</span>
+}</pre></div>
+        <div class="ep"><span class="verb get">GET</span><span class="path">/api/v1/orders/:id</span></div>
+      </div>
+
+      <div class="doc-section" id="payments">
+        <h2>Payments</h2>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/payments</span></div>
+        <p>Start a payment against an order. Returns a redirect to the provider (or to ZOOBI's hosted checkout for the sandbox provider).</p>
+        <table class="params">
+          <tr><td>order_id</td><td>one of order_id or amount</td></tr>
+          <tr><td>amount</td><td>integer paisa, when there is no order</td></tr>
+          <tr><td>provider</td><td><span class="mono">sandbox</span>, <span class="mono">khalti</span>, <span class="mono">esewa</span></td></tr>
+        </table>
+        <div class="code"><pre>{
+  <span class="k">"id"</span>: <span class="s">"pay_..."</span>,
+  <span class="k">"status"</span>: <span class="s">"pending"</span>,
+  <span class="k">"amount"</span>: <span class="n">150000</span>,
+  <span class="k">"redirect_url"</span>: <span class="s">"https://..."</span>,
+  <span class="k">"redirect_method"</span>: <span class="s">"GET"</span>
+}</pre></div>
+        <p style="margin-top:12px">For eSewa, <span class="mono">redirect_method</span> is <span class="mono">POST</span> and <span class="mono">redirect_fields</span> contains the signed form fields. Render them into a form and submit it.</p>
+        <div class="ep"><span class="verb get">GET</span><span class="path">/api/v1/payments/:id</span></div>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/payments/:id/verify</span></div>
+        <p>Forces a server-side check with the provider. Safe to call repeatedly: a captured payment is never captured twice.</p>
+        <div class="notice" style="margin-top:16px"><div>A redirect back to your <span class="mono">return_url</span> is a hint, not proof. Always confirm with verify or the <span class="mono">payment.captured</span> webhook.</div></div>
+      </div>
+
+      <div class="doc-section" id="refunds">
+        <h2>Refunds</h2>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/refunds</span></div>
+        <table class="params">
+          <tr><td>payment_id</td><td>required</td></tr>
+          <tr><td>amount</td><td>required · integer paisa, up to the remaining refundable balance</td></tr>
+          <tr><td>reason</td><td>optional</td></tr>
+        </table>
+        <p style="margin-top:12px">Refund capability is per provider. Sandbox refunds process immediately. Khalti and eSewa have no public refund API in their merchant documentation, so a refund is recorded as <span class="mono">processing</span> with an instruction to complete it in the provider portal, then marked processed from the dashboard. We do not mark a refund <span class="mono">processed</span> when no API call happened.</p>
+      </div>
+
+      <div class="doc-section" id="links">
+        <h2>Payment links</h2>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/payment-links</span></div>
+        <table class="params">
+          <tr><td>title</td><td>required</td></tr>
+          <tr><td>amount</td><td>optional · omit for a customer-entered amount</td></tr>
+          <tr><td>max_payments</td><td>optional · default 1</td></tr>
+        </table>
+        <div class="code"><pre>{ <span class="k">"url"</span>: <span class="s">"https://pay.zoobi.np/app/pay.html?c=kt8m2qpa"</span> }</pre></div>
+      </div>
+
+      <div class="doc-section" id="payouts">
+        <h2>Payouts</h2>
+        <div class="ep"><span class="verb post">POST</span><span class="path">/api/v1/payouts</span></div>
+        <p>Creates a payout instruction. Above the platform approval threshold it lands in <span class="mono">pending_approval</span> and needs a second person in the dashboard.</p>
+        <div class="notice" style="margin-top:14px"><div><strong>Live payouts are refused.</strong> There is no payout partner agreement, so the API returns <span class="mono">503 unavailable</span> with the requirement list rather than pretending to transfer money.</div></div>
+      </div>
+
+      <div class="doc-section" id="settlements">
+        <h2>Settlements</h2>
+        <p>Money captured sits in <span class="mono">merchant_pending</span> until the provider settles it to your bank. ZOOBI computes each settlement net of processed refunds, so a refunded order is never settled as if it were revenue.</p>
+        <table class="params">
+          <tr><td>pending</td><td>captured and not yet settled</td></tr>
+          <tr><td>in_transit</td><td>settlement created, provider has not paid out yet</td></tr>
+          <tr><td>settled</td><td>paid to the merchant bank, with a bank reference</td></tr>
+        </table>
+      </div>
+
+      <div class="doc-section" id="webhooks">
+        <h2>Webhooks</h2>
+        <p>Register an HTTPS endpoint in the dashboard and pick events. Each delivery is signed.</p>
+        <div class="code"><pre>POST https://your-server.example/zoobi
+zoobi-signature: t=1796785394,v1=8f2c...
+zoobi-event: payment.captured
+zoobi-event-id: evt_...
+
+{
+  <span class="k">"id"</span>: <span class="s">"evt_..."</span>,
+  <span class="k">"type"</span>: <span class="s">"payment.captured"</span>,
+  <span class="k">"created_at"</span>: <span class="s">"2026-12-09T04:12:00.000Z"</span>,
+  <span class="k">"data"</span>: { <span class="k">"id"</span>: <span class="s">"pay_..."</span>, <span class="k">"amount_minor"</span>: <span class="n">150000</span>, <span class="k">"fee_minor"</span>: <span class="n">3000</span> }
+}</pre></div>
+        <h3>Verifying</h3>
+        <p>Compute HMAC-SHA256 over <span class="mono">`${t}.${rawBody}`</span> with your endpoint secret and compare in constant time. Reject if the timestamp is more than 300 seconds old. Always use the raw body bytes, not a re-serialised object.</p>
+        <h3>Events</h3>
+        <table class="params">
+          <tr><td>payment.captured</td><td>Money received and posted to the ledger</td></tr>
+          <tr><td>refund.processed</td><td>Refund completed and posted</td></tr>
+          <tr><td>payout.completed</td><td>Payout finished</td></tr>
+          <tr><td>settlement.settled</td><td>Provider paid the merchant bank</td></tr>
+        </table>
+        <h3>Retries</h3>
+        <p>Failed deliveries retry with exponential backoff up to the platform cap, then go to <span class="mono">dead</span>. Every attempt, status code and error is visible in the dashboard.</p>
+      </div>
+
+      <div class="doc-section" id="providers">
+        <h2>Providers</h2>
+        <div class="ep"><span class="verb get">GET</span><span class="path">/api/v1/providers</span></div>
+        <p>Returns each rail with its real status and capabilities, including the reason a rail is not available. This is the same list the marketing site shows.</p>
+        <table class="params">
+          <tr><td>sandbox</td><td>ready · payments, refunds, qr</td></tr>
+          <tr><td>khalti</td><td>integrated · payments (KPG-2)</td></tr>
+          <tr><td>esewa</td><td>integrated · payments (ePay v2)</td></tr>
+          <tr><td>fonepay</td><td>not_integrated · needs merchant agreement + DV secret</td></tr>
+          <tr><td>connectips</td><td>not_integrated · needs NCHL onboarding</td></tr>
+        </table>
+      </div>
+
+      <div class="doc-section" id="sandbox">
+        <h2>Sandbox testing</h2>
+        <p>The sandbox provider behaves like a real one: it issues a reference, sends the customer to a hosted page, and requires server-side verification before money is recognised.</p>
+        <p>Deterministic failure injection, so you can test unhappy paths without waiting for a real decline:</p>
+        <table class="params">
+          <tr><td>amount ending .13</td><td>declined · insufficient_funds</td></tr>
+          <tr><td>amount ending .77</td><td>declined · provider_timeout</td></tr>
+          <tr><td>everything else</td><td>captured</td></tr>
+        </table>
+        <p style="margin-top:12px">Every sandbox payment is stamped <span class="mono">mode: "sandbox"</span>. Sandbox balances are test funds and are labelled as such everywhere they appear.</p>
+      </div>
+
+      <div class="doc-section" id="ledger">
+        <h2>Ledger model</h2>
+        <p>Every balance is derived from append-only double-entry rows. Nothing writes a balance directly, and a database trigger refuses updates or deletes on ledger entries.</p>
+        <table class="params">
+          <tr><td>provider_receivable</td><td>asset · money the provider owes us</td></tr>
+          <tr><td>merchant_pending</td><td>liability · owed to the merchant, not yet settled</td></tr>
+          <tr><td>platform_fee_revenue</td><td>revenue · ZOOBI's fee</td></tr>
+          <tr><td>platform_bank</td><td>asset · fee cash received</td></tr>
+          <tr><td>merchant_wallet</td><td>liability · sandbox test funds only</td></tr>
+        </table>
+        <p style="margin-top:12px">Capture posts <span class="mono">Dr provider_receivable / Cr merchant_pending</span> for gross, then <span class="mono">Dr merchant_pending / Cr platform_fee_revenue</span> for the fee. Settlement extinguishes the receivable, discharges the merchant liability and records the fee cash. Debits always equal credits, and the admin console exposes an integrity check that recomputes it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer"></div>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
